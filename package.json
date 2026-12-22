@@ -1,0 +1,12 @@
+{
+  "name": "step-guides-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Open, Git version-controlled library of interactive single-file HTML walkthroughs powered by Step Guide Studio",
+  "scripts": {
+    "validate": "node scripts/build-catalog.mjs --validate-only",
+    "build:site": "node scripts/build-catalog.mjs",
+    "refresh:example": "node scripts/refresh-guide-playwright.mjs"
+  }
+}

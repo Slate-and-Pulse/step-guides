@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "cloudflare-dns-custom-domain",
+  "title": "Connect a Custom Domain With DNS Records & HTTPS",
+  "subtitle": "Map your apex domain and www subdomain cleanly to static hosting with automatic TLS certificates and zero downtime.",
+  "author": "Step Guides Library",
+  "createdAt": "2026-12-22T14:00:00.000Z",
+  "updatedAt": "2026-12-22T14:00:00.000Z",
+  "theme": "paper-light",
+  "frameStyle": "minimal",
+  "defaultViewMode": "tour",
+  "brand": {
+    "accentColor": "#ea580c",
+    "ctaLabel": "Create a Guide Free in Step Guide Studio",
+    "ctaUrl": "https://stepguide.studio/app/"
+  },
+  "steps": [
+    {
+      "id": "step-01",
+      "kind": "diagram",
+      "title": "Understand how DNS routes visitors to your static host",
+      "bodyMarkdown": "Connecting a domain has three moving parts: your **DNS provider** points the hostname, your **hosting platform** verifies ownership and issues a TLS certificate, and your **browser** enforces HTTPS.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 220\" role=\"img\" aria-label=\"DNS routing flow from Visitor Browser to DNS Provider to Static Host with HTTPS\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"204\" rx=\"16\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><rect x=\"34\" y=\"64\" width=\"190\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"129\" y=\"103\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#0f172a\">Visitor Browser</text><text x=\"129\" y=\"128\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"13\" fill=\"#475569\">https://example.com</text><rect x=\"285\" y=\"64\" width=\"190\" height=\"92\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"380\" y=\"103\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#0f172a\">DNS Records</text><text x=\"380\" y=\"128\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"13\" fill=\"#9a3412\">A / AAAA / CNAME</text><rect x=\"536\" y=\"64\" width=\"190\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"631\" y=\"103\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#0f172a\">Static Host + TLS</text><text x=\"631\" y=\"128\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\" font-size=\"13\" fill=\"#475569\">Auto HTTPS + CDN</text><line x1=\"224\" y1=\"110\" x2=\"281\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3\"/><line x1=\"475\" y1=\"110\" x2=\"532\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3\"/></svg>",
+      "annotations": []
+    },
+    {
+      "id": "step-02",
+      "kind": "code",
+      "title": "Add clean CNAME / A records and verify DNS propagation",
+      "bodyMarkdown": "Point your subdomain (such as `guides.example.com` or `www.example.com`) with a `CNAME` record to your host target, and avoid keeping conflicting old `A` records on the same hostname.\n\nVerify propagation locally from your terminal:",
+      "codeBlock": {
+        "language": "bash",
+        "caption": "Check live DNS answers and TLS certificate status",
+        "code": "dig +short CNAME guides.example.com\ncurl -I https://guides.example.com"
+      },
+      "annotations": [],
+      "widgets": [
+        {
+          "id": "w-chk-dns",
+          "type": "checklist",
+          "heading": "Launch DNS checklist:",
+          "items": [
+            { "id": "d1", "text": "Removed conflicting legacy A/AAAA records on the same subdomain", "checked": false },
+            { "id": "d2", "text": "Verified HTTPS certificate issued with no browser warning", "checked": false },
+            { "id": "d3", "text": "Added redirect from www to apex (or apex to www) for one canonical URL", "checked": false }
+          ]
+        },
+        {
+          "id": "w-quiz-dns",
+          "type": "quiz",
+          "question": "Why should you remove old A records on a subdomain before adding a CNAME?",
+          "options": [
+            { "id": "o1", "label": "DNS does not allow a CNAME record to coexist with other records on the same name" },
+            { "id": "o2", "label": "CNAME records only work over HTTP without TLS" },
+            { "id": "o3", "label": "Old A records expire immediately in 1 second anyway" }
+          ],
+          "correctOptionId": "o1",
+          "explanation": "Correct! Per RFC 1034, a CNAME record cannot coexist with A, AAAA, or TXT records on the exact same hostname."
+        }
+      ]
+    }
+  ]
+}

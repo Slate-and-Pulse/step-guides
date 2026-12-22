@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "id": "step-guide-studio-tour",
+  "title": "Meet Step Guide Studio - Interactive Walkthrough",
+  "subtitle": "A real, offline clickable guide introducing stepguide.studio using its own interactive tour, pixel-baked redaction, widgets, and branching paths.",
+  "author": "Slate & Pulse",
+  "createdAt": "2026-12-22T14:00:00.000Z",
+  "updatedAt": "2026-12-22T14:00:00.000Z",
+  "theme": "paper-light",
+  "frameStyle": "browser",
+  "defaultViewMode": "tour",
+  "brand": {
+    "accentColor": "#ea580c",
+    "hideAttribution": false,
+    "ctaLabel": "Open Free Studio",
+    "ctaUrl": "https://stepguide.studio/app/"
+  },
+  "steps": [
+    {
+      "id": "step-01",
+      "kind": "image",
+      "title": "Start free in your browser - zero sign-up or cloud uploads",
+      "bodyMarkdown": "Everything in **Step Guide Studio** runs 100% locally on your device. No account, no ads, and no screenshots sent to a cloud server.\n\nClick the pulsing orange hotspot to open the editor workspace.",
+      "callout": {
+        "tone": "tip",
+        "text": "You are using a real exported Step Guide right now: one offline HTML file with zero video buffering and zero external network calls."
+      },
+      "media": {
+        "src": "./assets/step-01.png",
+        "mimeType": "image/png",
+        "width": 1200,
+        "height": 780,
+        "alt": "Step Guide Studio welcome screen showing local offline workspace and starter demo button"
+      },
+      "annotations": [
+        {
+          "id": "hs-01",
+          "type": "hotspot",
+          "x": 3495,
+          "y": 2512,
+          "label": "Open Workspace",
+          "stepBadge": "1",
+          "advanceOnClick": true,
+          "color": "accent"
+        }
+      ],
+      "metadata": {
+        "url": "https://stepguide.studio/app/",
+        "selector": "button:has-text(\"Explore Interactive Demo\")",
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-02",
+      "kind": "image",
+      "title": "Capture browser screens, drop a ZIP bundle, or paste screenshots",
+      "bodyMarkdown": "Import steps however you work: paste with `Ctrl/Cmd+V`, drag in a folder or **ZIP bundle** of screenshots, snap a single tab, use **Auto-Snap on Change** multi-shot capture, or extract frames from a screen recording.\n\nClick the annotation toolbar hotspot to continue.",
+      "media": {
+        "src": "./assets/step-02.png",
+        "mimeType": "image/png",
+        "width": 1200,
+        "height": 780,
+        "alt": "Step Guide Studio editor with Capture menu open showing snapshot, multi-shot, and video keyframe options"
+      },
+      "annotations": [
+        {
+          "id": "hl-01",
+          "type": "highlight",
+          "x": 1361,
+          "y": 3892,
+          "w": 2650,
+          "h": 1167,
+          "color": "accent"
+        },
+        {
+          "id": "hs-02",
+          "type": "hotspot",
+          "x": 4825,
+          "y": 3975,
+          "label": "Annotate & Redact",
+          "stepBadge": "2",
+          "advanceOnClick": true,
+          "color": "accent"
+        }
+      ],
+      "metadata": {
+        "url": "https://stepguide.studio/app/",
+        "selector": "[data-testid=\"stage-annotation-toolbar\"]",
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-03",
+      "kind": "image",
+      "title": "Point to exact clicks and hide private info permanently",
+      "bodyMarkdown": "Add numbered click hotspots, arrows, callout boxes, and zoom loupes so readers never squint at tiny menus.\n\nNotice the **pixelated band** over the sensitive row below: Step Guide Studio destructively bakes redactions into the exported image pixels before saving, so hidden emails, tokens, or account numbers can never be uncovered.",
+      "callout": {
+        "tone": "info",
+        "text": "Unlike cloud tools that only place a removable CSS blur over your original image, Step Guide Studio flattens hidden pixels permanently before export."
+      },
+      "media": {
+        "src": "./assets/step-03.png",
+        "mimeType": "image/png",
+        "width": 1200,
+        "height": 780,
+        "alt": "Step Guide Studio editor with zoom loupe annotation and permanently pixel-baked redaction over sensitive data"
+      },
+      "annotations": [
+        {
+          "id": "red-01",
+          "type": "redaction",
+          "x": 3677,
+          "y": 7782,
+          "w": 2473,
+          "h": 420,
+          "mode": "pixelate",
+          "strength": 8
+        },
+        {
+          "id": "cal-01",
+          "type": "callout",
+          "x": 4914,
+          "y": 7332,
+          "text": "Pixel-baked before export",
+          "color": "amber"
+        },
+        {
+          "id": "hs-03",
+          "type": "hotspot",
+          "x": 7850,
+          "y": 333,
+          "label": "Open Export Menu",
+          "stepBadge": "3",
+          "advanceOnClick": true,
+          "color": "accent"
+        }
+      ],
+      "metadata": {
+        "url": "https://stepguide.studio/app/",
+        "selector": "[data-testid=\"header-export-btn\"]",
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-04",
+      "kind": "image",
+      "title": "Export one offline clickable HTML file, PDF, Markdown, or Office docs",
+      "bodyMarkdown": "Export **Single-File Interactive HTML**, **Print / PDF**, and **Markdown** free forever. Optional **$29 one-time Pro** adds Word (`.docx`), PowerPoint (`.pptx`), Video (`.webm`), password-protected offline HTML, and White-Label Brand Kits.\n\nTry the live checklist and collapsible note below - every interactive widget keeps working offline inside the exported file.",
+      "media": {
+        "src": "./assets/step-04.png",
+        "mimeType": "image/png",
+        "width": 1200,
+        "height": 780,
+        "alt": "Step Guide Studio export menu showing Interactive HTML, PDF, Markdown, Word, PowerPoint, and Video options"
+      },
+      "annotations": [
+        {
+          "id": "hl-02",
+          "type": "highlight",
+          "x": 2533,
+          "y": 627,
+          "w": 4933,
+          "h": 8746,
+          "color": "accent"
+        },
+        {
+          "id": "hs-04",
+          "type": "hotspot",
+          "x": 5000,
+          "y": 6859,
+          "label": "Continue to Interactive Widgets",
+          "stepBadge": "4",
+          "advanceOnClick": true,
+          "color": "accent"
+        }
+      ],
+      "widgets": [
+        {
+          "id": "w-chk-01",
+          "type": "checklist",
+          "heading": "Try a live offline checklist (click to check off):",
+          "items": [
+            {
+              "id": "ci-1",
+              "text": "Works offline in any browser with zero reader login",
+              "checked": true
+            },
+            {
+              "id": "ci-2",
+              "text": "Switch between Tour Mode and Scrollable Guide Mode in the top bar",
+              "checked": false
+            },
+            {
+              "id": "ci-3",
+              "text": "Attach files, copyable text snippets, or quick quizzes to any step",
+              "checked": false
+            }
+          ]
+        },
+        {
+          "id": "w-acc-01",
+          "type": "accordion",
+          "items": [
+            {
+              "id": "ac-1",
+              "title": "Why an interactive HTML guide instead of a GIF or video?",
+              "bodyMarkdown": "Readers move at their own pace without pausing or rewinding, text stays searchable and copyable, and when one button changes later you replace a single screenshot instead of re-recording the whole video."
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "url": "https://stepguide.studio/app/",
+        "selector": "button:has-text(\"Preview\")",
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-05",
+      "kind": "note",
+      "title": "Quick check + choose your path",
+      "bodyMarkdown": "Step Guide Studio supports **interactive knowledge checks** and **branching choice paths** so one guide adapts to different readers.\n\nTry the quick question below, then choose the workflow you care about most.",
+      "annotations": [],
+      "widgets": [
+        {
+          "id": "w-quiz-01",
+          "type": "quiz",
+          "question": "What happens to private info covered with Hide Info when you export a guide?",
+          "options": [
+            {
+              "id": "q-a",
+              "label": "A removable CSS blur sits over the original screenshot"
+            },
+            {
+              "id": "q-b",
+              "label": "Sensitive pixels are permanently destroyed and flattened before export"
+            },
+            {
+              "id": "q-c",
+              "label": "The screenshot is uploaded to a cloud server for blurring"
+            }
+          ],
+          "correctOptionId": "q-b",
+          "explanation": "Correct! Step Guide Studio destructively bakes redactions into exported image pixels locally on your device so sensitive data can never be recovered."
+        }
+      ],
+      "choices": [
+        {
+          "id": "ch-ops",
+          "label": "Teams, IT, Ops & Client Handbooks (Brand Kits & Pay-Once Pro)",
+          "targetStepId": "step-06"
+        },
+        {
+          "id": "ch-dev",
+          "label": "Developers & AI Agents (Git Version Control, VS Code, MCP & Playwright)",
+          "targetStepId": "step-07"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "kind": "note",
+      "title": "Built for private SOPs, client handoffs & pay-once ownership",
+      "bodyMarkdown": "Deliver polished client or internal guides without per-seat monthly SaaS bills:\n\n- **Free Forever ($0):** Up to 5 saved browser library guides, unlimited `.stepguide` files on disk, permanent pixel-baked redaction, interactive HTML, Print/PDF, and Markdown.\n- **Optional Pro ($29 Once):** White-Label Brand Kits (your logo, colors, footer, and end button), password-protected offline HTML, Word (`.docx`), PowerPoint (`.pptx`), Video (`.webm`), unlimited browser library, and branching flows.",
+      "callout": {
+        "tone": "tip",
+        "text": "No recurring subscription: everything runs locally on your device, so there are no cloud servers to bill you for every month."
+      },
+      "annotations": [],
+      "widgets": [
+        {
+          "id": "w-tpl-01",
+          "type": "templateText",
+          "title": "Example copyable client handoff note (with reusable placeholder):",
+          "body": "Hi {{CLIENT_NAME}}, attached is your interactive walkthrough. Open the single HTML file right in your browser - no account or internet access needed.",
+          "placeholders": [
+            "CLIENT_NAME"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "ch-to-dev",
+          "label": "Next: See Git Version Control & Playwright AI Agent Updates",
+          "targetStepId": "step-07"
+        }
+      ]
+    },
+    {
+      "id": "step-07",
+      "kind": "code",
+      "title": "Version-controlled in Git - kept fresh by AI agents & Playwright",
+      "bodyMarkdown": "Every `.stepguide` file is clean, deterministic JSON with normalized `0..10000` coordinates. Store guides right alongside your code in Git, review changes in PRs, and let your existing coding agent in **VS Code, Cursor, Windsurf, Antigravity, or Claude Code** (via 6 AI-discoverable commands or the local `stdio` MCP server) run **Playwright** whenever your UI changes.\n\nIn fact, **this exact tour** was generated from the live app using the command below:",
+      "codeBlock": {
+        "language": "bash",
+        "caption": "Regenerate this walkthrough from live DOM bounds, bake redactions, and export offline HTML",
+        "code": "# 1. Capture live screenshots + DOM-measured hotspots with Playwright\nnpm run build:tour\n\n# 2. Validate deterministic schema & lint rules\nnode dist/cli.js validate docs/guides/step-guide-studio-tour/guide.stepguide --lint\n\n# 3. Bake pixel redactions & export single-file offline HTML\nnode dist/cli.js export-html docs/guides/step-guide-studio-tour/guide.stepguide \\\n  -o src/web/tour.html --bake"
+      },
+      "annotations": [],
+      "widgets": [
+        {
+          "id": "w-links-01",
+          "type": "links",
+          "heading": "Ready to build your first offline guide?",
+          "items": [
+            {
+              "id": "lk-1",
+              "label": "Open Free Studio (No Sign-Up)",
+              "url": "https://stepguide.studio/app/"
+            },
+            {
+              "id": "lk-2",
+              "label": "Compare Free vs. $29 One-Time Pro",
+              "url": "https://stepguide.studio/pricing.html"
+            },
+            {
+              "id": "lk-3",
+              "label": "Step Guide Studio vs. Scribe (Offline Alternative)",
+              "url": "https://stepguide.studio/vs-scribe.html"
+            },
+            {
+              "id": "lk-4",
+              "label": "Playwright & GitHub Actions CI Recipe",
+              "url": "https://stepguide.studio/playwright-guides.html"
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "source": "playwright"
+      }
+    }
+  ]
+}

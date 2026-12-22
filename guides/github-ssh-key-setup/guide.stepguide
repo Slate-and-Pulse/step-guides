@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "github-ssh-key-setup",
+  "title": "Set Up SSH Keys for GitHub (macOS, Linux & Windows)",
+  "subtitle": "Generate a modern Ed25519 SSH key, add it to GitHub, and verify password-free Git push in under 3 minutes.",
+  "author": "Step Guides Library",
+  "createdAt": "2026-12-22T14:00:00.000Z",
+  "updatedAt": "2026-12-22T14:00:00.000Z",
+  "theme": "paper-light",
+  "frameStyle": "minimal",
+  "defaultViewMode": "tour",
+  "brand": {
+    "accentColor": "#ea580c",
+    "ctaLabel": "Create a Guide Free in Step Guide Studio",
+    "ctaUrl": "https://stepguide.studio/app/"
+  },
+  "steps": [
+    {
+      "id": "step-01",
+      "kind": "code",
+      "title": "Generate a new Ed25519 SSH key pair",
+      "bodyMarkdown": "Open your terminal and run the command below using the email address tied to your GitHub account. Press **Enter** to accept the default file path (`~/.ssh/id_ed25519`), then choose a strong passphrase.",
+      "codeBlock": {
+        "language": "bash",
+        "caption": "Works identically on macOS, Linux, and Windows PowerShell / Git Bash",
+        "code": "ssh-keygen -t ed25519 -C \"you@example.com\""
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "Never share or commit your private key (~/.ssh/id_ed25519). Only the .pub file is safe to paste into GitHub."
+      },
+      "annotations": [],
+      "choices": [
+        {
+          "id": "ch-unix",
+          "label": "Continue on macOS or Linux",
+          "targetStepId": "step-02"
+        },
+        {
+          "id": "ch-win",
+          "label": "Continue on Windows (PowerShell)",
+          "targetStepId": "step-03"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "kind": "code",
+      "title": "Start ssh-agent and copy your public key (macOS & Linux)",
+      "bodyMarkdown": "Load your new key into `ssh-agent` and copy the public key (`id_ed25519.pub`) to your clipboard.",
+      "codeBlock": {
+        "language": "bash",
+        "caption": "macOS uses pbcopy; on Linux print the file with cat and copy the single line",
+        "code": "eval \"$(ssh-agent -s)\"\nssh-add ~/.ssh/id_ed25519\n\n# macOS clipboard copy:\npbcopy < ~/.ssh/id_ed25519.pub\n\n# Linux (print to terminal to copy):\ncat ~/.ssh/id_ed25519.pub"
+      },
+      "annotations": [],
+      "choices": [
+        {
+          "id": "ch-to-verify-unix",
+          "label": "Next: Add key to GitHub and test connection",
+          "targetStepId": "step-04"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "kind": "code",
+      "title": "Enable ssh-agent and copy your public key (Windows PowerShell)",
+      "bodyMarkdown": "Run PowerShell to ensure the OpenSSH Authentication Agent is running, load your key, and copy the `.pub` file.",
+      "codeBlock": {
+        "language": "powershell",
+        "caption": "Run in Windows PowerShell",
+        "code": "Start-Service ssh-agent\nssh-add $env:USERPROFILE\\.ssh\\id_ed25519\nGet-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub | Set-Clipboard"
+      },
+      "annotations": [],
+      "choices": [
+        {
+          "id": "ch-to-verify-win",
+          "label": "Next: Add key to GitHub and test connection",
+          "targetStepId": "step-04"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "kind": "code",
+      "title": "Paste the public key in GitHub Settings and verify",
+      "bodyMarkdown": "1. Open **GitHub -> Settings -> SSH and GPG keys -> New SSH key**.\n2. Give it a recognizable title (such as `Work Laptop 2026`), keep **Key type: Authentication Key**, paste your `ssh-ed25519 ...` line, and click **Add SSH key**.\n3. Verify your SSH handshake with the command below:",
+      "codeBlock": {
+        "language": "bash",
+        "caption": "Expected output: Hi <username>! You've successfully authenticated...",
+        "code": "ssh -T git@github.com"
+      },
+      "annotations": [],
+      "widgets": [
+        {
+          "id": "w-chk-ssh",
+          "type": "checklist",
+          "heading": "Final verification checklist:",
+          "items": [
+            { "id": "c1", "text": "Confirmed key starts with ssh-ed25519 (not PRIVATE KEY)", "checked": false },
+            { "id": "c2", "text": "Added Authentication Key in GitHub Settings", "checked": false },
+            { "id": "c3", "text": "Verified ssh -T git@github.com greeted my username", "checked": false }
+          ]
+        },
+        {
+          "id": "w-acc-ssh",
+          "type": "accordion",
+          "items": [
+            {
+              "id": "a1",
+              "title": "Troubleshooting: Permission denied (publickey)",
+              "bodyMarkdown": "Run `ssh-add -l` to confirm your key is loaded in the agent, and check that your repo remote uses `git@github.com:org/repo.git` instead of `https://` (`git remote -v`)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

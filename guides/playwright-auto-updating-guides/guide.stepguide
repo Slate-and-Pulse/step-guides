@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "playwright-auto-updating-guides",
+  "title": "Keep Product Docs Up to Date Automatically With Playwright & Git",
+  "subtitle": "Detect UI changes in Playwright, update normalized .stepguide hotspot coordinates, bake redactions, and publish fresh offline HTML on every merge.",
+  "author": "Step Guides Library",
+  "createdAt": "2026-12-22T14:00:00.000Z",
+  "updatedAt": "2026-12-22T14:00:00.000Z",
+  "theme": "paper-light",
+  "frameStyle": "minimal",
+  "defaultViewMode": "tour",
+  "brand": {
+    "accentColor": "#ea580c",
+    "ctaLabel": "Open Step Guide Studio",
+    "ctaUrl": "https://stepguide.studio/app/"
+  },
+  "steps": [
+    {
+      "id": "step-01",
+      "kind": "note",
+      "title": "Why screenshots go stale in cloud SOP tools (and how Git fixes it)",
+      "bodyMarkdown": "When a button moves in a release, cloud SOP tools force someone to re-record the workflow by hand.\n\nBecause `.stepguide` files are **deterministic JSON** with `0..10000` normalized coordinates and sidecar screenshots in Git, a Playwright script or AI coding agent can re-capture only the affected screen, update the hotspot position from the live DOM bounding box, and open a clean Pull Request.",
+      "callout": {
+        "tone": "info",
+        "text": "Normalized 0..10000 coordinates keep hotspots aligned even if screenshots are re-captured at 2x Retina or a different window size."
+      },
+      "annotations": []
+    },
+    {
+      "id": "step-02",
+      "kind": "code",
+      "title": "Measure live DOM coordinates and refresh screenshots with Playwright",
+      "bodyMarkdown": "Save a `metadata.selector` on each image step so your refresh script can locate the exact button after a UI redesign:",
+      "codeBlock": {
+        "language": "javascript",
+        "caption": "Minimal Playwright hotspot coordinate refresh",
+        "code": "const box = await page.locator(step.metadata.selector).boundingBox();\nif (box) {\n  hotspot.x = Math.round(((box.x + box.width / 2) / viewport.width) * 10000);\n  hotspot.y = Math.round(((box.y + box.height / 2) / viewport.height) * 10000);\n}\nawait page.screenshot({ path: './assets/step-01.png', type: 'png' });"
+      },
+      "annotations": []
+    },
+    {
+      "id": "step-03",
+      "kind": "code",
+      "title": "Validate, bake redactions & publish offline HTML in GitHub Actions",
+      "bodyMarkdown": "Add a CI step that validates every `.stepguide` file, permanently bakes any pixel redactions, and exports ready-to-share offline HTML walkthroughs:",
+      "codeBlock": {
+        "language": "bash",
+        "caption": "Run locally or inside GitHub Actions CI",
+        "code": "npm run validate\nnpm run build:site"
+      },
+      "annotations": [],
+      "widgets": [
+        {
+          "id": "w-links-pw",
+          "type": "links",
+          "heading": "Continue with Step Guide Studio developer tools:",
+          "items": [
+            { "id": "l1", "label": "Full Playwright CI Recipe", "url": "https://stepguide.studio/playwright-guides.html" },
+            { "id": "l2", "label": "VS Code & Open VSX Extension (6 AI-discoverable commands)", "url": "https://marketplace.visualstudio.com/items?itemName=slate-and-pulse.stepguide" },
+            { "id": "l3", "label": "Open Free Studio in Browser", "url": "https://stepguide.studio/app/" }
+          ]
+        }
+      ]
+    }
+  ]
+}
