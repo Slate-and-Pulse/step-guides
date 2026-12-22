@@ -2,10 +2,11 @@
 
 Focus on **evergreen, high-intent how-to guides** that people search for every day and that stay maintainable via Git PRs, CLI commands, and Playwright checks (avoiding fragile login/CAPTCHA-walled sites unless paired with reproducible local/demo targets).
 
-## Seed Guides Included Now (8)
+## Seed Guides Included Now (9)
 
 | Slug | Title | Category | Showcase Features |
 | :--- | :--- | :--- | :--- |
+| `submit-travel-expense-report` | Submit a Travel Expense Report | Business & Operations | 8-step office SOP, pixel-baked email redaction, zoom loupe, downloadable CSV attachment, checklist |
 | `step-guide-studio-quickstart` | Meet Step Guide Studio - Interactive Walkthrough | Productivity | Playwright live screenshots, pixel-baked redaction, checklist, quiz, branching |
 | `redact-screenshots-permanently` | How to Permanently Redact Sensitive Info in Screenshots | Privacy & Security | Live Step Guide Studio + billing screenshots, pixel-baked redaction, comparison SVG diagram, quiz |
 | `vscode-cursor-mcp-server-setup` | Connect a Local MCP Server in VS Code, Cursor & Claude Code | AI & Automation | Dual-MCP (`@playwright/mcp` + `step-guide-studio`) IDE screenshots, copyable JSON template, branching |

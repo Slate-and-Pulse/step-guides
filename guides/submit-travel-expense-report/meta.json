@@ -1,0 +1,14 @@
+{
+  "slug": "submit-travel-expense-report",
+  "category": "Business & Operations",
+  "tags": [
+    "sop",
+    "finance",
+    "expenses",
+    "redaction",
+    "checklist",
+    "zoom"
+  ],
+  "maintainedBy": "Step Guide Studio",
+  "playwrightTarget": "Rasterized from built-in Expense Report demo"
+}

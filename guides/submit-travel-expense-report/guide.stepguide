@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "id": "submit-travel-expense-report",
+  "title": "Submit a Travel Expense Report",
+  "createdAt": "2026-12-01T09:00:00.000Z",
+  "updatedAt": "2026-12-22T20:30:00.000Z",
+  "theme": "paper-light",
+  "frameStyle": "browser",
+  "defaultViewMode": "tour",
+  "steps": [
+    {
+      "id": "step-01",
+      "kind": "image",
+      "title": "Open Expenses and start a new report",
+      "annotations": [
+        {
+          "id": "ann-01",
+          "type": "hotspot",
+          "x": 8469,
+          "y": 2167,
+          "advanceOnClick": true,
+          "label": "Click + New Expense Report",
+          "stepBadge": "1"
+        },
+        {
+          "id": "ann-02",
+          "type": "highlight",
+          "x": 7531,
+          "y": 1833,
+          "w": 1875,
+          "h": 667,
+          "color": "amber"
+        },
+        {
+          "id": "ann-03",
+          "type": "redaction",
+          "x": 7188,
+          "y": 583,
+          "w": 2375,
+          "h": 500,
+          "mode": "pixelate",
+          "strength": 7
+        }
+      ],
+      "bodyMarkdown": "Sign in to **Northstar Expenses**, go to **My Reports**, and click **+ New Expense Report**. Notice how the employee email in the top-right is covered so it is permanently hidden when you share this guide.",
+      "media": {
+        "src": "./assets/step-01.png",
+        "mimeType": "image/png",
+        "width": 1280,
+        "height": 720,
+        "alt": "Northstar Expenses dashboard highlighting the New Expense Report button"
+      }
+    },
+    {
+      "id": "step-02",
+      "kind": "image",
+      "title": "Enter your trip details and cost center",
+      "annotations": [
+        {
+          "id": "ann-01",
+          "type": "arrow",
+          "x1": 5200,
+          "y1": 5930,
+          "x2": 5880,
+          "y2": 5930,
+          "color": "accent"
+        },
+        {
+          "id": "ann-02",
+          "type": "callout",
+          "x": 4100,
+          "y": 5300,
+          "text": "Use CC-4210 for client travel"
+        },
+        {
+          "id": "ann-03",
+          "type": "hotspot",
+          "x": 8125,
+          "y": 8403,
+          "advanceOnClick": true,
+          "label": "Continue to Receipts",
+          "stepBadge": "2"
+        }
+      ],
+      "bodyMarkdown": "Give your report a clear title (for example, the event name and city), enter your travel dates, and pick your team **Cost Center** so Finance routes it to the right budget.",
+      "media": {
+        "src": "./assets/step-02.png",
+        "mimeType": "image/png",
+        "width": 1280,
+        "height": 720,
+        "alt": "New Expense Report form showing trip dates, department, and Cost Center CC-4210"
+      }
+    },
+    {
+      "id": "step-03",
+      "kind": "image",
+      "title": "Attach your hotel receipt and hide private details",
+      "annotations": [
+        {
+          "id": "ann-01",
+          "type": "redaction",
+          "x": 4688,
+          "y": 4944,
+          "w": 3516,
+          "h": 583,
+          "mode": "solid",
+          "strength": 8
+        },
+        {
+          "id": "ann-02",
+          "type": "redaction",
+          "x": 4688,
+          "y": 6000,
+          "w": 3047,
+          "h": 528,
+          "mode": "pixelate",
+          "strength": 7
+        },
+        {
+          "id": "ann-03",
+          "type": "hotspot",
+          "x": 8438,
+          "y": 8542,
+          "advanceOnClick": true,
+          "label": "Save Receipt",
+          "stepBadge": "3"
+        }
+      ],
+      "bodyMarkdown": "Upload your itemized hotel folio (PDF or photo) and check that the check-in dates and total match. Before sharing examples with teammates, cover personal card numbers and home addresses using **Hide Info**.",
+      "callout": {
+        "tone": "warning",
+        "text": "Never share personal credit card numbers or home addresses in team guides. Covered boxes below are permanently removed when exported."
+      },
+      "media": {
+        "src": "./assets/step-03.png",
+        "mimeType": "image/png",
+        "width": 1280,
+        "height": 720,
+        "alt": "Hotel receipt preview with personal card number and home billing address covered"
+      }
+    },
+    {
+      "id": "step-04",
+      "kind": "image",
+      "title": "Double-check the tax code on each line item",
+      "annotations": [
+        {
+          "id": "ann-01",
+          "type": "zoomLoupe",
+          "x": 6563,
+          "y": 3050,
+          "w": 1641,
+          "h": 2550,
+          "zoomFactor": 2.25
+        },
+        {
+          "id": "ann-02",
+          "type": "highlight",
+          "x": 7469,
+          "y": 8167,
+          "w": 1875,
+          "h": 694,
+          "color": "green"
+        },
+        {
+          "id": "ann-03",
+          "type": "hotspot",
+          "x": 8406,
+          "y": 8514,
+          "advanceOnClick": true,
+          "label": "Save & Continue",
+          "stepBadge": "4"
+        }
+      ],
+      "bodyMarkdown": "Review every line item before moving on. Lodging and transit use **T1/T2 (100%)**, while client meals use **M1 (50%)**. Notice how the zoom magnifier highlights small labels so readers never have to squint.",
+      "media": {
+        "src": "./assets/step-04.png",
+        "mimeType": "image/png",
+        "width": 1280,
+        "height": 720,
+        "alt": "Itemized expenses table with zoom magnifier over the Tax Code column"
+      }
+    },
+    {
+      "id": "step-05",
+      "kind": "note",
+      "title": "Check daily limits and trip currency",
+      "annotations": [],
+      "bodyMarkdown": "Before submitting, confirm your receipts fall within standard company travel guidelines:\n\n| Expense Type | Standard Guideline | Receipt Required? |\n| :--- | :--- | :--- |\n| Hotel & Lodging | Up to $300 / night (major cities) | Always (itemized folio) |\n| Meals (Solo) | Up to $75 / day | Over $25 |\n| Client Dinners | List all attendee names | Always |\n| Airport Transit | Economy taxi, rail, or rideshare | Over $25 |",
+      "choices": [
+        {
+          "id": "ch-domestic",
+          "label": "Domestic trip (same currency)",
+          "targetStepId": "step-07"
+        },
+        {
+          "id": "ch-intl",
+          "label": "International trip (foreign currency)",
+          "targetStepId": "step-06"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "kind": "note",
+      "title": "International trips: confirm your exchange rate",
+      "annotations": [],
+      "bodyMarkdown": "If any receipt is in EUR, GBP, CAD, or another foreign currency:\n\n- Select the **original receipt currency** in the portal rather than converting it manually.\n- Northstar automatically applies the bank rate for the transaction date.\n- For personal cards, attach a screenshot of the posted statement line if your bank charged a foreign transaction fee.",
+      "callout": {
+        "tone": "tip",
+        "text": "Foreign transaction fees are reimbursable - add them as a separate Bank Fee line item."
+      }
+    },
+    {
+      "id": "step-07",
+      "kind": "diagram",
+      "title": "How your report gets approved and paid",
+      "annotations": [],
+      "bodyMarkdown": "Once you click Submit, your report moves through four automatic stages. Most approved reports are paid out on the very next payroll run.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 250\" role=\"img\" aria-label=\"Expense report approval and payout timeline\">\n  <rect width=\"920\" height=\"250\" rx=\"16\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <rect x=\"28\" y=\"68\" width=\"186\" height=\"114\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/>\n  <text x=\"121\" y=\"106\" text-anchor=\"middle\" fill=\"#ea580c\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\">STAGE 1</text>\n  <text x=\"121\" y=\"132\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"700\">You Submit</text>\n  <text x=\"121\" y=\"156\" text-anchor=\"middle\" fill=\"#64748b\" font-family=\"system-ui, sans-serif\" font-size=\"12.5\">Within 14 days of trip</text>\n\n  <line x1=\"214\" y1=\"125\" x2=\"250\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/>\n  <polygon points=\"248,119 260,125 248,131\" fill=\"#94a3b8\"/>\n\n  <rect x=\"262\" y=\"68\" width=\"186\" height=\"114\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"355\" y=\"106\" text-anchor=\"middle\" fill=\"#2563eb\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\">STAGE 2</text>\n  <text x=\"355\" y=\"132\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"700\">Manager Review</text>\n  <text x=\"355\" y=\"156\" text-anchor=\"middle\" fill=\"#64748b\" font-family=\"system-ui, sans-serif\" font-size=\"12.5\">Usually 2 business days</text>\n\n  <line x1=\"448\" y1=\"125\" x2=\"484\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/>\n  <polygon points=\"482,119 494,125 482,131\" fill=\"#94a3b8\"/>\n\n  <rect x=\"496\" y=\"68\" width=\"186\" height=\"114\" rx=\"12\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"589\" y=\"106\" text-anchor=\"middle\" fill=\"#d97706\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\">STAGE 3</text>\n  <text x=\"589\" y=\"132\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"700\">Finance Check</text>\n  <text x=\"589\" y=\"156\" text-anchor=\"middle\" fill=\"#64748b\" font-family=\"system-ui, sans-serif\" font-size=\"12.5\">Receipts &amp; tax codes</text>\n\n  <line x1=\"682\" y1=\"125\" x2=\"718\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/>\n  <polygon points=\"716,119 728,125 716,131\" fill=\"#94a3b8\"/>\n\n  <rect x=\"730\" y=\"68\" width=\"162\" height=\"114\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <text x=\"811\" y=\"106\" text-anchor=\"middle\" fill=\"#059669\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\">STAGE 4</text>\n  <text x=\"811\" y=\"132\" text-anchor=\"middle\" fill=\"#064e3b\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"700\">Direct Deposit</text>\n  <text x=\"811\" y=\"156\" text-anchor=\"middle\" fill=\"#047857\" font-family=\"system-ui, sans-serif\" font-size=\"12.5\">Next payroll run</text>\n</svg>"
+    },
+    {
+      "id": "step-08",
+      "kind": "note",
+      "title": "Final check before you submit",
+      "annotations": [],
+      "bodyMarkdown": "Check off each item below before sending your report to your manager:\n\n- [x] Trip title, dates, and cost center match your approved travel\n- [x] Itemized receipts attached for all hotels and charges over $25\n- [ ] Attendee names listed on any client meals\n- [ ] Submitted within 14 days of returning",
+      "callout": {
+        "tone": "tip",
+        "text": "Click Export in the top bar to download an offline Interactive HTML guide, Word doc, or Print / PDF."
+      },
+      "widgets": [
+        {
+          "id": "wdg-expense-msg",
+          "type": "templateText",
+          "title": "Manager Approval Message",
+          "body": "Hi {{Manager Name}},\n\nI submitted my travel expense report for {{Trip Dates}} with itemized receipts attached. Could you please review and approve when you have a moment?\n\nThanks!",
+          "placeholders": [
+            "Manager Name",
+            "Trip Dates"
+          ]
+        },
+        {
+          "id": "wdg-expense-csv",
+          "type": "attachment",
+          "filename": "travel-itemized-template.csv",
+          "mimeType": "text/csv",
+          "sizeBytes": 244,
+          "dataUrl": "data:text/csv;base64,RGF0ZSxNZXJjaGFudCxDYXRlZ29yeSxUYXggQ29kZSxBbW91bnQsTm90ZXMKMjAyNi0xMS0xMixHcmFuZCBIYXJib3IgSG90ZWwsTG9kZ2luZyxUMiAtIExvZGdpbmcgMTAwJSw2NDIuNTAsMiBuaWdodHMgaXRlbWl6ZWQgZm9saW8KMjAyNi0xMS0xMixBaXJwb3J0IFRheGksR3JvdW5kIFRyYW5zaXQsVDEgLSBUcmFuc2l0IDEwMCUsNTguMDAsUmVjZWlwdCBhdHRhY2hlZAoyMDI2LTExLTEzLFJpdmVyZnJvbnQgQmlzdHJvLENsaWVudCBNZWFscyxNMSAtIE1lYWxzIDUwJSwxNjQuMDAsMyBhdHRlbmRlZXMgbGlzdGVk",
+          "description": "Offline sample spreadsheet for multi-leg trips"
+        }
+      ]
+    }
+  ],
+  "subtitle": "An 8-step interactive guide covering receipts, hiding private info, zoom callouts, approval flow, and a final checklist.",
+  "author": "Finance & Operations"
+}
