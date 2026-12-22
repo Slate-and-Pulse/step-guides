@@ -1,0 +1,13 @@
+{
+  "slug": "playwright-trace-and-html-report",
+  "category": "Developer Setup",
+  "tags": [
+    "playwright",
+    "debugging",
+    "trace-viewer",
+    "html-report",
+    "ci"
+  ],
+  "maintainedBy": "Playwright + playwright-stepguide",
+  "playwrightTarget": "scripts/generate-batch2-guides.mjs"
+}

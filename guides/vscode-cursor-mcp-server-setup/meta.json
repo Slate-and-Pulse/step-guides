@@ -1,0 +1,13 @@
+{
+  "slug": "vscode-cursor-mcp-server-setup",
+  "category": "AI & Automation",
+  "tags": [
+    "mcp",
+    "vscode",
+    "cursor",
+    "claude-code",
+    "playwright"
+  ],
+  "maintainedBy": "Playwright + Step Guide Studio CLI",
+  "playwrightTarget": "scripts/generate-batch2-guides.mjs"
+}

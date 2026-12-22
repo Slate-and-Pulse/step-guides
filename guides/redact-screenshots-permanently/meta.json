@@ -1,0 +1,13 @@
+{
+  "slug": "redact-screenshots-permanently",
+  "category": "Privacy & Security",
+  "tags": [
+    "redaction",
+    "privacy",
+    "screenshots",
+    "security",
+    "offline"
+  ],
+  "maintainedBy": "Playwright + Step Guide Studio CLI",
+  "playwrightTarget": "scripts/generate-batch2-guides.mjs"
+}

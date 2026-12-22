@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "id": "airbnb-guest-manual-template",
+  "title": "Apartment Guest Check-In & House Manual",
+  "subtitle": "Interactive offline check-in walkthrough for short-term rental & Airbnb guests: smart-lock entry, Wi-Fi copy card, kitchen & thermostat controls, and a 60-second checkout checklist.",
+  "author": "Slate & Pulse",
+  "createdAt": "2026-12-22T20:00:00.000Z",
+  "updatedAt": "2026-12-22T20:00:00.000Z",
+  "theme": "paper-light",
+  "frameStyle": "minimal",
+  "defaultViewMode": "tour",
+  "brand": {
+    "accentColor": "#d97706",
+    "hideAttribution": false,
+    "ctaLabel": "Customize This Template Free",
+    "ctaUrl": "https://stepguide.studio/app/"
+  },
+  "steps": [
+    {
+      "id": "step-01",
+      "kind": "image",
+      "title": "Self check-in with the hallway smart-lock keypad",
+      "bodyMarkdown": "Tap the dark glass panel above the door handle to wake the glowing keypad, enter your **6-digit personal check-in code**, and press the **checkmark** key.\n\nWait one second for the soft chime, then press the brushed-steel handle down to enter.",
+      "callout": {
+        "tone": "tip",
+        "text": "This guide works 100% offline. Save or open the HTML file before stepping into the building hallway if mobile signal is weak."
+      },
+      "media": {
+        "src": "./assets/step-01.jpg",
+        "mimeType": "image/jpeg",
+        "width": 1280,
+        "height": 720,
+        "alt": "Modern oak apartment entrance door with matte-black digital smart-lock keypad above the handle"
+      },
+      "annotations": [
+        {
+          "id": "hl-01",
+          "type": "highlight",
+          "x": 5220,
+          "y": 2350,
+          "w": 540,
+          "h": 1750,
+          "color": "amber"
+        },
+        {
+          "id": "hs-01",
+          "type": "hotspot",
+          "x": 5500,
+          "y": 3150,
+          "label": "Enter 6-digit code + checkmark",
+          "stepBadge": "1",
+          "advanceOnClick": true
+        },
+        {
+          "id": "cal-01",
+          "type": "callout",
+          "x": 6650,
+          "y": 5050,
+          "text": "Press handle down after chime",
+          "color": "accent"
+        }
+      ],
+      "widgets": [
+        {
+          "id": "wdg-tpl-door",
+          "type": "templateText",
+          "title": "Personal Check-In Access Details (Customize per Guest)",
+          "body": "Building Entry Code: {{BUILDING_CODE}}\nApartment Smart Lock: {{DOOR_PIN}} + checkmark\nCheck-in: 15:00 | Check-out: 11:00",
+          "placeholders": [
+            "BUILDING_CODE",
+            "DOOR_PIN"
+          ]
+        }
+      ],
+      "metadata": {
+        "source": "manual"
+      }
+    },
+    {
+      "id": "step-02",
+      "kind": "image",
+      "title": "Connect to Wi-Fi and adjust the living room thermostat",
+      "bodyMarkdown": "Turn the round wall thermostat dial clockwise or counter-clockwise to set your ideal temperature (recommended: **20-22 C**).\n\nThe minimalist white Wi-Fi router sits on the oak console table to the right. Its soft green light means fiber internet is online - copy the network credentials below.",
+      "callout": {
+        "tone": "info",
+        "text": "If the Wi-Fi ever slows down, unplug the router power cord for 10 seconds and plug it back in."
+      },
+      "media": {
+        "src": "./assets/step-03.jpg",
+        "mimeType": "image/jpeg",
+        "width": 1248,
+        "height": 832,
+        "alt": "Minimalist apartment wall thermostat set to 21 degrees beside oak console table with white Wi-Fi router"
+      },
+      "annotations": [
+        {
+          "id": "hl-01",
+          "type": "highlight",
+          "x": 2920,
+          "y": 3080,
+          "w": 1120,
+          "h": 1740,
+          "color": "amber"
+        },
+        {
+          "id": "hs-01",
+          "type": "hotspot",
+          "x": 3480,
+          "y": 3950,
+          "label": "Rotate dial to set room temperature",
+          "stepBadge": "2",
+          "advanceOnClick": true
+        },
+        {
+          "id": "hl-02",
+          "type": "highlight",
+          "x": 6880,
+          "y": 5000,
+          "w": 1050,
+          "h": 2000,
+          "color": "green"
+        },
+        {
+          "id": "cal-01",
+          "type": "callout",
+          "x": 7400,
+          "y": 4300,
+          "text": "Fiber Wi-Fi router (green = online)",
+          "color": "green"
+        }
+      ],
+      "widgets": [
+        {
+          "id": "wdg-tpl-wifi",
+          "type": "templateText",
+          "title": "Apartment Wi-Fi (One-Click Copy)",
+          "body": "Network (SSID): {{WIFI_NETWORK}}\nPassword: {{WIFI_PASSWORD}}",
+          "placeholders": [
+            "WIFI_NETWORK",
+            "WIFI_PASSWORD"
+          ]
+        }
+      ],
+      "metadata": {
+        "source": "manual"
+      }
+    },
+    {
+      "id": "step-03",
+      "kind": "image",
+      "title": "Use the induction cooktop and espresso machine",
+      "bodyMarkdown": "**Induction cooktop (left):** Hold the front touch power icon for 2 seconds, pick a burner zone, and tap `+` / `-` to set heat. Only induction-compatible pans (stored in the bottom drawer) will heat.\n\n**Espresso machine (right):** Press the top power button, wait 45 seconds until the ring stops blinking, then press the single or double cup button.",
+      "callout": {
+        "tone": "warning",
+        "text": "Hold the child-lock key icon for 3 seconds if the cooktop controls show 'L' and will not respond."
+      },
+      "media": {
+        "src": "./assets/step-02.jpg",
+        "mimeType": "image/jpeg",
+        "width": 1248,
+        "height": 832,
+        "alt": "Modern apartment kitchen counter with black glass induction cooktop and brushed-steel espresso machine"
+      },
+      "annotations": [
+        {
+          "id": "hl-01",
+          "type": "highlight",
+          "x": 3450,
+          "y": 7600,
+          "w": 3250,
+          "h": 1150,
+          "color": "amber"
+        },
+        {
+          "id": "hs-01",
+          "type": "hotspot",
+          "x": 5000,
+          "y": 8150,
+          "label": "Hold power icon 2s to unlock induction stove",
+          "stepBadge": "3",
+          "advanceOnClick": true
+        },
+        {
+          "id": "hl-02",
+          "type": "highlight",
+          "x": 7950,
+          "y": 3400,
+          "w": 480,
+          "h": 1050,
+          "color": "accent"
+        },
+        {
+          "id": "cal-01",
+          "type": "callout",
+          "x": 8220,
+          "y": 2700,
+          "text": "Espresso power & brew buttons",
+          "color": "accent"
+        }
+      ],
+      "metadata": {
+        "source": "manual"
+      }
+    },
+    {
+      "id": "step-04",
+      "kind": "note",
+      "title": "Easy 60-second checkout checklist & house tips",
+      "bodyMarkdown": "Thank you for staying with us! Please tick through the quick checkout checklist below before pulling the front door shut (the smart lock locks automatically after 10 seconds).",
+      "annotations": [],
+      "widgets": [
+        {
+          "id": "wdg-chk-checkout",
+          "type": "checklist",
+          "heading": "Before you leave (Checkout by 11:00)",
+          "items": [
+            {
+              "id": "ck-1",
+              "text": "Turn off the induction cooktop, espresso machine, and interior lights"
+            },
+            {
+              "id": "ck-2",
+              "text": "Close all balcony and bedroom windows"
+            },
+            {
+              "id": "ck-3",
+              "text": "Leave spare building fob/keys on the white ceramic tray by the entry table"
+            },
+            {
+              "id": "ck-4",
+              "text": "Pull the front oak door shut firmly until you hear the lock chime"
+            }
+          ]
+        },
+        {
+          "id": "wdg-acc-tips",
+          "type": "accordion",
+          "items": [
+            {
+              "id": "tip-trash",
+              "title": "Where do recycling and trash bins go?",
+              "bodyMarkdown": "Bins are located in the ground-floor courtyard to the left of the elevator (Blue = paper, Yellow = plastic/metal, Black = general waste)."
+            },
+            {
+              "id": "tip-quiet",
+              "title": "Quiet hours & neighborhood essentials",
+              "bodyMarkdown": "Building quiet hours are **22:00 to 07:00**. A bakery and grocery market are 2 minutes down the street on the left."
+            },
+            {
+              "id": "tip-host",
+              "title": "Hosting your own rental? Customize this template in 2 minutes",
+              "bodyMarkdown": "Open this `.stepguide` file in [Step Guide Studio](https://stepguide.studio/app/) (free & offline), swap in photos of your own apartment, fill in your `{{WIFI_PASSWORD}}` variables, and export one offline `.html` link to send to guests."
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "source": "manual"
+      }
+    }
+  ]
+}

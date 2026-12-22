@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "playwright-trace-and-html-report",
+  "title": "Debug Flaky Tests With Playwright's HTML Report & Trace Viewer",
+  "subtitle": "Isolate retried tests in Playwright HTML Report, inspect DOM snapshots and failing API calls in Trace Viewer, and auto-attach interactive walkthroughs with playwright-stepguide.",
+  "author": "Slate & Pulse",
+  "createdAt": "2026-12-22T20:00:00.000Z",
+  "updatedAt": "2026-12-22T20:00:00.000Z",
+  "theme": "paper-light",
+  "frameStyle": "browser",
+  "defaultViewMode": "tour",
+  "steps": [
+    {
+      "id": "step-01",
+      "kind": "image",
+      "title": "Filter for Flaky tests and open the attached Trace",
+      "bodyMarkdown": "Run `npx playwright show-report` after any local or CI run. Click the **Flaky** filter chip to jump straight to tests that failed before passing on retry.\n\nNotice how `playwright-stepguide` also attaches a clickable offline **`step-guide`** HTML walkthrough right beside `trace.zip`.",
+      "media": {
+        "src": "./assets/step-01.png",
+        "mimeType": "image/png",
+        "width": 1200,
+        "height": 760,
+        "alt": "Playwright HTML Report showing flaky test with trace.zip and step-guide attachments"
+      },
+      "annotations": [
+        {
+          "id": "hl-01",
+          "type": "highlight",
+          "x": 9048,
+          "y": 158,
+          "w": 719,
+          "h": 526,
+          "color": "amber"
+        },
+        {
+          "id": "hl-02",
+          "type": "highlight",
+          "x": 2574,
+          "y": 2605,
+          "w": 2056,
+          "h": 487,
+          "color": "green"
+        },
+        {
+          "id": "hs-01",
+          "type": "hotspot",
+          "x": 1741,
+          "y": 2849,
+          "label": "Open Trace Viewer for failed attempt",
+          "stepBadge": "1",
+          "advanceOnClick": true
+        }
+      ],
+      "metadata": {
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-02",
+      "kind": "image",
+      "title": "Correlate the failing Action with the DOM Snapshot & Network tab",
+      "bodyMarkdown": "Inside **Trace Viewer**, click the highlighted red action in the left sidebar. Scrub the top filmstrip to compare **Before**, **Action**, and **After** DOM snapshots, then check the **Network** pane to see whether a slow or `503` API call caused the flake.",
+      "media": {
+        "src": "./assets/step-02.png",
+        "mimeType": "image/png",
+        "width": 1200,
+        "height": 760,
+        "alt": "Playwright Trace Viewer correlating a failed click action with a 503 network response"
+      },
+      "annotations": [
+        {
+          "id": "hl-01",
+          "type": "highlight",
+          "x": 0,
+          "y": 0,
+          "w": 10000,
+          "h": 1079,
+          "color": "accent"
+        },
+        {
+          "id": "arr-01",
+          "type": "arrow",
+          "x1": 1163,
+          "y1": 3421,
+          "x2": 8750,
+          "y2": 3145,
+          "color": "red"
+        },
+        {
+          "id": "hs-01",
+          "type": "hotspot",
+          "x": 8750,
+          "y": 3145,
+          "label": "Inspect 503 POST /api/invoices/approve",
+          "stepBadge": "2",
+          "advanceOnClick": true
+        }
+      ],
+      "metadata": {
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-03",
+      "kind": "code",
+      "title": "Enable on-first-retry traces + auto-attach offline walkthroughs",
+      "bodyMarkdown": "Configure `trace: \"on-first-retry\"` alongside **`playwright-stepguide/reporter`** in `playwright.config.ts` so CI captures traces only when needed and attaches self-contained HTML walkthroughs with drift summaries.",
+      "codeBlock": {
+        "language": "ts",
+        "code": "import { defineConfig } from '@playwright/test';\n\nexport default defineConfig({\n  retries: process.env.CI ? 2 : 0,\n  use: {\n    trace: 'on-first-retry',\n  },\n  reporter: [\n    ['html'],\n    ['playwright-stepguide/reporter', {\n      outDir: 'docs/guides',\n      exportHtml: true,\n      bakeRedactions: true,\n      failOnUnbaked: true,\n    }],\n  ],\n});",
+        "caption": "playwright.config.ts with Trace Viewer + playwright-stepguide reporter"
+      },
+      "annotations": [],
+      "metadata": {
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-04",
+      "kind": "note",
+      "title": "Flaky-test triage checklist",
+      "bodyMarkdown": "Before increasing a timeout, verify these 4 root causes in Trace Viewer so your suite stays fast and deterministic.",
+      "annotations": [],
+      "widgets": [
+        {
+          "id": "wdg-chk-pw",
+          "type": "checklist",
+          "heading": "Playwright flake root-cause checklist",
+          "items": [
+            {
+              "id": "p1",
+              "text": "Replace arbitrary waitForTimeout() calls with web-first expect(locator).toBeVisible() assertions"
+            },
+            {
+              "id": "p2",
+              "text": "Check Network tab for slow/5xx backend responses or unmocked third-party requests"
+            },
+            {
+              "id": "p3",
+              "text": "Inspect Before/After DOM snapshots for layout shifts or overlapping animations"
+            },
+            {
+              "id": "p4",
+              "text": "Confirm parallel tests use isolated data so workers never collide"
+            }
+          ]
+        },
+        {
+          "id": "wdg-quiz-pw",
+          "type": "quiz",
+          "question": "Which Playwright trace setting keeps green CI runs fast while still capturing full traces for flaky tests?",
+          "options": [
+            {
+              "id": "o1",
+              "label": "trace: 'on'"
+            },
+            {
+              "id": "o2",
+              "label": "trace: 'on-first-retry'"
+            },
+            {
+              "id": "o3",
+              "label": "trace: 'off'"
+            }
+          ],
+          "correctOptionId": "o2",
+          "explanation": "'on-first-retry' records zero trace overhead on passing runs and automatically captures a full DOM/network trace when a test retries."
+        }
+      ],
+      "metadata": {
+        "source": "playwright"
+      }
+    }
+  ]
+}

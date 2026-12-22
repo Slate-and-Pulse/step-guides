@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "id": "vscode-cursor-mcp-server-setup",
+  "title": "Connect a Local MCP Server in VS Code, Cursor & Claude Code",
+  "subtitle": "Wire a zero-dependency local stdio MCP server alongside @playwright/mcp so your AI coding agent can navigate apps, take fresh screenshots, and update Git-tracked guides.",
+  "author": "Slate & Pulse",
+  "createdAt": "2026-12-22T20:00:00.000Z",
+  "updatedAt": "2026-12-22T20:00:00.000Z",
+  "theme": "midnight-slate",
+  "frameStyle": "window",
+  "defaultViewMode": "tour",
+  "steps": [
+    {
+      "id": "step-01",
+      "kind": "image",
+      "title": "Add the dual-MCP config file to your workspace",
+      "bodyMarkdown": "Create `.vscode/mcp.json` (VS Code) or `.cursor/mcp.json` (Cursor) and register both **`@playwright/mcp`** (live browser navigation) and **`step-guide-studio`** (Git-tracked `.stepguide` authoring + pixel-baked HTML export).\n\nUse the copyable template below, or pick your editor path.",
+      "media": {
+        "src": "./assets/step-01.png",
+        "mimeType": "image/png",
+        "width": 1200,
+        "height": 760,
+        "alt": "VS Code mcp.json configuration with playwright and step-guide-studio servers"
+      },
+      "annotations": [
+        {
+          "id": "hl-01",
+          "type": "highlight",
+          "x": 2458,
+          "y": 2645,
+          "w": 7083,
+          "h": 1684,
+          "color": "accent"
+        },
+        {
+          "id": "hl-02",
+          "type": "highlight",
+          "x": 2458,
+          "y": 4303,
+          "w": 7083,
+          "h": 1684,
+          "color": "amber"
+        },
+        {
+          "id": "hs-01",
+          "type": "hotspot",
+          "x": 996,
+          "y": 1789,
+          "label": "Create mcp.json in your project",
+          "stepBadge": "1",
+          "advanceOnClick": true
+        }
+      ],
+      "widgets": [
+        {
+          "id": "wdg-tpl-mcp",
+          "type": "templateText",
+          "title": "Copyable dual-MCP config (VS Code / Cursor / Antigravity)",
+          "body": "{\n  \"mcpServers\": {\n    \"playwright\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@playwright/mcp@latest\"]\n    },\n    \"step-guide-studio\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"step-guide-studio\", \"mcp\", \"--root\", \"{{WORKSPACE_ROOT}}\"]\n    }\n  }\n}",
+          "placeholders": [
+            "WORKSPACE_ROOT"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "ch-vscode",
+          "label": "Continue with VS Code / Cursor",
+          "targetStepId": "step-02"
+        },
+        {
+          "id": "ch-claude",
+          "label": "Using Claude Code CLI? Jump to CLI commands",
+          "targetStepId": "step-03"
+        }
+      ],
+      "metadata": {
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-02",
+      "kind": "image",
+      "title": "Verify connected tools and run refresh_guide_with_playwright",
+      "bodyMarkdown": "Reload your editor window (or restart MCP servers). Your AI assistant now sees **6 structured guide tools** plus the **`refresh_guide_with_playwright`** prompt.\n\nEverything communicates over local `stdio` with zero cloud accounts or API keys.",
+      "media": {
+        "src": "./assets/step-02.png",
+        "mimeType": "image/png",
+        "width": 1200,
+        "height": 760,
+        "alt": "Connected local MCP tools and refresh_guide_with_playwright prompt"
+      },
+      "annotations": [
+        {
+          "id": "hl-01",
+          "type": "highlight",
+          "x": 333,
+          "y": 1447,
+          "w": 4608,
+          "h": 6487,
+          "color": "accent"
+        },
+        {
+          "id": "hs-01",
+          "type": "hotspot",
+          "x": 7363,
+          "y": 2980,
+          "label": "Run refresh_guide_with_playwright prompt",
+          "stepBadge": "2",
+          "advanceOnClick": true
+        }
+      ],
+      "metadata": {
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-03",
+      "kind": "code",
+      "title": "Claude Code CLI setup & local smoke check",
+      "bodyMarkdown": "If you use **Claude Code**, register both local MCP servers in two terminal commands, then verify Node 20+ can launch `step-guide-studio`.",
+      "codeBlock": {
+        "language": "bash",
+        "code": "claude mcp add playwright -- npx -y @playwright/mcp@latest\nclaude mcp add step-guide-studio -- npx -y step-guide-studio mcp --root .\n\n# Quick local version check\nnpx -y step-guide-studio --version",
+        "caption": "Register both local MCP servers in Claude Code CLI"
+      },
+      "annotations": [],
+      "metadata": {
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-04",
+      "kind": "note",
+      "title": "Confirm your local MCP workflow is ready",
+      "bodyMarkdown": "Try asking your coding agent: *\"Use Playwright to visit http://localhost:3000/settings, capture updated screenshots, update docs/guides/settings.stepguide, and export baked offline HTML.\"*",
+      "annotations": [],
+      "widgets": [
+        {
+          "id": "wdg-chk-mcp",
+          "type": "checklist",
+          "heading": "Local MCP verification checklist",
+          "items": [
+            {
+              "id": "m1",
+              "text": "Node.js 20+ installed and available on PATH"
+            },
+            {
+              "id": "m2",
+              "text": "Both playwright and step-guide-studio listed as Running in your editor"
+            },
+            {
+              "id": "m3",
+              "text": "Tested stepguide_read or refresh_guide_with_playwright on a local .stepguide file"
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "source": "playwright"
+      }
+    }
+  ]
+}

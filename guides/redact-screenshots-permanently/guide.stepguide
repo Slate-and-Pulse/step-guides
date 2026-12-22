@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "redact-screenshots-permanently",
+  "title": "How to Permanently Redact Sensitive Info in Screenshots",
+  "subtitle": "Why CSS overlay blurs leak secrets in seconds, and how to permanently flatten redacted pixels before sharing any guide or screenshot.",
+  "author": "Slate & Pulse",
+  "createdAt": "2026-12-22T20:00:00.000Z",
+  "updatedAt": "2026-12-22T20:00:00.000Z",
+  "theme": "paper-light",
+  "frameStyle": "browser",
+  "defaultViewMode": "tour",
+  "steps": [
+    {
+      "id": "step-01",
+      "kind": "image",
+      "title": "Spot sensitive fields before sharing any screenshot",
+      "bodyMarkdown": "API keys, bank IBANs, emails, and customer IDs often hide in routine support screenshots.\n\nNotice how both the **Live Secret API Key** and **Payout IBAN** in this live example are permanently pixel-baked into the exported PNG pixels.",
+      "callout": {
+        "tone": "warning",
+        "text": "Never rely on thin semi-transparent markers or CSS blur overlays. Both can be reversed or inspected in seconds."
+      },
+      "media": {
+        "src": "./assets/step-01.png",
+        "mimeType": "image/png",
+        "width": 1200,
+        "height": 760,
+        "alt": "Billing and API keys dashboard with sensitive fields redacted"
+      },
+      "annotations": [
+        {
+          "id": "red-01",
+          "type": "redaction",
+          "x": 3000,
+          "y": 3632,
+          "w": 2950,
+          "h": 553,
+          "mode": "pixelate",
+          "strength": 8
+        },
+        {
+          "id": "red-02",
+          "type": "redaction",
+          "x": 3000,
+          "y": 4855,
+          "w": 2275,
+          "h": 553,
+          "mode": "solid",
+          "strength": 8
+        },
+        {
+          "id": "hl-01",
+          "type": "highlight",
+          "x": 8074,
+          "y": 3480,
+          "w": 943,
+          "h": 579,
+          "color": "accent"
+        },
+        {
+          "id": "hs-01",
+          "type": "hotspot",
+          "x": 8545,
+          "y": 3770,
+          "label": "Click Rotate Key (safe UI element)",
+          "stepBadge": "1",
+          "advanceOnClick": true
+        }
+      ],
+      "metadata": {
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-02",
+      "kind": "image",
+      "title": "Cover private regions locally with Hide Info before exporting",
+      "bodyMarkdown": "In **Step Guide Studio** (runs 100% offline in your browser or VS Code), pick **Hide Info** on the stage toolbar and drag over any sensitive region.\n\nWhen you click **Export**, every masked region is destructively overwritten in the exported image pixels.",
+      "callout": {
+        "tone": "tip",
+        "text": "Your local .stepguide project keeps redaction boxes editable for you, while exported HTML/PDF/Markdown/Word files permanently destroy the hidden pixels."
+      },
+      "media": {
+        "src": "./assets/step-02.png",
+        "mimeType": "image/png",
+        "width": 1200,
+        "height": 760,
+        "alt": "Step Guide Studio workspace with Hide Info redaction tool selected"
+      },
+      "annotations": [
+        {
+          "id": "hl-01",
+          "type": "highlight",
+          "x": 2575,
+          "y": 3777,
+          "w": 4500,
+          "h": 605,
+          "color": "amber"
+        },
+        {
+          "id": "hs-01",
+          "type": "hotspot",
+          "x": 7850,
+          "y": 342,
+          "label": "Export with permanent pixel baking",
+          "stepBadge": "2",
+          "advanceOnClick": true
+        }
+      ],
+      "metadata": {
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-03",
+      "kind": "diagram",
+      "title": "Why CSS overlay blur fails (and how pixel baking prevents leaks)",
+      "bodyMarkdown": "Many cloud documentation tools place a CSS `filter: blur()` element on top of the untouched original image. Anyone who opens DevTools or inspects the exported file can recover the original text immediately.",
+      "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 300\" role=\"img\" aria-label=\"CSS overlay blur versus pixel-baked redaction\">\n  <rect width=\"880\" height=\"300\" rx=\"16\" fill=\"#f8fafc\"/>\n  <rect x=\"28\" y=\"28\" width=\"394\" height=\"244\" rx=\"14\" fill=\"#fff1f2\" stroke=\"#fda4af\" stroke-width=\"2\"/>\n  <text x=\"52\" y=\"64\" font-family=\"system-ui,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#9f1239\">UNSAFE: CSS Blur Overlay</text>\n  <rect x=\"52\" y=\"88\" width=\"346\" height=\"58\" rx=\"8\" fill=\"#ffffff\" stroke=\"#fecdd3\"/>\n  <text x=\"68\" y=\"114\" font-family=\"monospace\" font-size=\"13\" fill=\"#475569\">Layer 1 (PNG): sk_live_9821... (INTACT)</text>\n  <text x=\"68\" y=\"134\" font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"#be123c\">Layer 2 (CSS): filter: blur(8px) overlay</text>\n  <text x=\"52\" y=\"180\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#881337\">1. Open DevTools or View Page Source</text>\n  <text x=\"52\" y=\"204\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#881337\">2. Delete overlay div or download raw image</text>\n  <text x=\"52\" y=\"228\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#9f1239\">Result: Full secret recovered in 2 seconds</text>\n\n  <rect x=\"458\" y=\"28\" width=\"394\" height=\"244\" rx=\"14\" fill=\"#ecfdf5\" stroke=\"#6ee7b7\" stroke-width=\"2\"/>\n  <text x=\"482\" y=\"64\" font-family=\"system-ui,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#065f46\">SAFE: Pixel-Baked Redaction</text>\n  <rect x=\"482\" y=\"88\" width=\"346\" height=\"58\" rx=\"8\" fill=\"#ffffff\" stroke=\"#a7f3d0\"/>\n  <text x=\"498\" y=\"114\" font-family=\"monospace\" font-size=\"13\" fill=\"#065f46\">Flattened PNG: [REDACTED PIXELS]</text>\n  <text x=\"498\" y=\"134\" font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"#047857\">Redaction metadata stripped before export</text>\n  <text x=\"482\" y=\"180\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#064e3b\">1. Original secret RGB bytes overwritten locally</text>\n  <text x=\"482\" y=\"204\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#064e3b\">2. Exported HTML/PDF/DOCX has no raw layer</text>\n  <text x=\"482\" y=\"228\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#065f46\">Result: Irreversible even in DevTools</text>\n</svg>",
+      "annotations": [],
+      "metadata": {
+        "source": "playwright"
+      }
+    },
+    {
+      "id": "step-04",
+      "kind": "note",
+      "title": "Quick privacy check + pre-share checklist",
+      "bodyMarkdown": "Verify your understanding below, then run through the 4-point checklist before attaching screenshots to tickets, docs, or public GitHub issues.",
+      "annotations": [],
+      "widgets": [
+        {
+          "id": "wdg-quiz-redact",
+          "type": "quiz",
+          "question": "Which redaction method guarantees hidden text cannot be recovered in browser DevTools?",
+          "options": [
+            {
+              "id": "opt-1",
+              "label": "A CSS filter: blur() overlay on top of the screenshot"
+            },
+            {
+              "id": "opt-2",
+              "label": "A semi-transparent black highlighter stroke"
+            },
+            {
+              "id": "opt-3",
+              "label": "Destructively overwriting the image pixels (pixelate or solid fill) before export"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Destructive pixel baking overwrites the underlying RGB values permanently so the original pixels no longer exist in the exported file."
+        },
+        {
+          "id": "wdg-chk-redact",
+          "type": "checklist",
+          "heading": "Before you share a screenshot or walkthrough",
+          "items": [
+            {
+              "id": "c1",
+              "text": "Check browser bookmarks bar, tab titles, and email avatars for unintended PII"
+            },
+            {
+              "id": "c2",
+              "text": "Mask API tokens, session cookies, customer emails, and account numbers with solid or heavy pixelation"
+            },
+            {
+              "id": "c3",
+              "text": "Export with --bake (or Step Guide Studio Export) so pixels are flattened locally"
+            },
+            {
+              "id": "c4",
+              "text": "Open the exported file offline to confirm zero secrets remain visible"
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "source": "playwright"
+      }
+    }
+  ]
+}
